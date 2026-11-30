@@ -59,7 +59,7 @@ export default function MyPage() {
                   <strong className="post-title">{post.title}</strong>
                   <span className="muted small">
                     지원 {post.applications.total}명 · 수락 {post.applications.accepted} / 모집 {post.recruitCount}명 ·{' '}
-                    {formatDate(post.createdAt)}
+                    작성 {formatDate(post.createdAt)}
                   </span>
                 </Link>
               </li>
