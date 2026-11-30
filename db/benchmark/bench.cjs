@@ -1,4 +1,4 @@
-// Benchmark for the DB report (Section 4.2). Prints median latency (ms) of 30 runs and EXPLAIN output.
+// Performance test with large data. Prints median latency (ms) of 30 runs and EXPLAIN output.
 // Usage: DB_USER=root DB_PASSWORD=... node bench.cjs
 const mysql = require('../../server/node_modules/mysql2/promise');
 (async () => {

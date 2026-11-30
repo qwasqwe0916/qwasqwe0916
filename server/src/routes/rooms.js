@@ -245,7 +245,7 @@ async function loadStatus(room) {
   );
   // 미편성: 방 참여자(관리자 제외) 중 어떤 팀에도 없는 사람
   // 팀원 집합(팀장 ∪ 수락된 지원자)을 UNION으로 먼저 구한 뒤 NOT IN으로 제외한다.
-  // OR이 들어간 NOT EXISTS보다 인덱스를 잘 써서 약 10배 빠르다 (보고서 Evaluation 참고)
+  // OR이 들어간 NOT EXISTS보다 인덱스를 잘 써서 약 10배 빠르다 (db/benchmark 측정 참고)
   const [unassigned] = await pool.query(
     `SELECT u.user_id, u.name, u.department, u.email
      FROM room_members m JOIN users u ON u.user_id = m.user_id
