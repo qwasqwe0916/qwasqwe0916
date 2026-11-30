@@ -1,6 +1,7 @@
 import { supabase } from './supabase';
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
+// 기본값은 같은 주소(Vite 프록시가 /api 를 서버로 전달). 서버를 따로 배포하면 VITE_API_URL 로 지정한다.
+const BASE_URL = import.meta.env.VITE_API_URL ?? '';
 
 // 서버 API 호출. 로그인 상태라면 토큰을 자동으로 붙인다.
 async function request(path, { method = 'GET', body } = {}) {

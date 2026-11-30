@@ -114,7 +114,7 @@ export default function PostListPage({ room = null }) {
                 {post.skills.length > 0 && <SkillTags skills={post.skills} />}
                 <span className="muted small">
                   {post.author.name}
-                  {post.isAnonymous && post.author.department && ` (${post.author.department})`} · 모집 {post.recruitCount}명 · 마감 {formatDeadline(post.deadline)} · {formatDate(post.createdAt)}
+                  {post.isAnonymous && post.author.department && ` (${post.author.department})`} · 모집 {post.recruitCount}명 · 마감 {formatDeadline(post.deadline)} · 작성 {formatDate(post.createdAt)}
                 </span>
               </Link>
             </li>
