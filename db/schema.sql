@@ -133,7 +133,9 @@ CREATE TABLE posts (
   CONSTRAINT fk_posts_user     FOREIGN KEY (user_id)     REFERENCES users (user_id) ON DELETE CASCADE,
   CONSTRAINT fk_posts_category FOREIGN KEY (category_id) REFERENCES categories (category_id),
   CONSTRAINT fk_posts_room     FOREIGN KEY (room_id)     REFERENCES rooms (room_id) ON DELETE CASCADE,
-  CONSTRAINT chk_posts_recruit_count CHECK (recruit_count >= 1)
+  CONSTRAINT chk_posts_recruit_count CHECK (recruit_count >= 1),
+  -- 게시판 목록(방 구분 + 모집 상태 + 최신순)용 인덱스: 첫 페이지 조회를 정렬 없이 인덱스 순서대로 읽는다
+  INDEX idx_posts_room_status_created (room_id, status, created_at, post_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------------------------
