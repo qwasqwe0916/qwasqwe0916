@@ -1,5 +1,5 @@
 -- =============================================================
--- Campus Teammate Matcher - benchmark data set (DB report, Section 4.2)
+-- Campus Teammate Matcher - benchmark data set (performance test with large data)
 -- 10,000 users / 50 rooms x 200 members / 50,000 posts / 150,000 post_skills / 100,000 applications
 --
 -- How to run (creates a separate database campus_matcher_bench):

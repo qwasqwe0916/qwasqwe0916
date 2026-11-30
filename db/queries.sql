@@ -1,6 +1,6 @@
 -- =============================================================
 -- Campus Teammate Matcher - representative queries (queries.sql)
--- Queries used by the server, collected for the DB report.
+-- Main queries used by the server, collected in one file for checking.
 -- Run after schema.sql, seed.sql, sample.sql:  mysql -u root -p -t --force < db/queries.sql
 -- Statements in part (6) are expected to FAIL (constraint demonstrations).
 -- =============================================================

@@ -1,4 +1,4 @@
-// Benchmark for the DB report (Section 4.2): unassigned-participant query, NOT EXISTS vs NOT IN (UNION).
+// Performance test: unassigned-participant query, NOT EXISTS vs NOT IN (UNION).
 // Usage: DB_USER=root DB_PASSWORD=... node bench2.cjs
 const mysql = require('../../server/node_modules/mysql2/promise');
 (async () => {
