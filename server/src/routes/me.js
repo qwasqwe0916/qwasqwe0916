@@ -117,6 +117,14 @@ router.delete('/', requireUser, async (req, res) => {
   const conn = await pool.getConnection();
   try {
     await conn.beginTransaction();
+    // 내가 마지막 팀원인 팀은 팀 구성을 취소한다 (팀 나가기 R35와 같은 규칙)
+    await conn.query(
+      `UPDATE posts p SET p.team_formed_at = NULL
+       WHERE p.team_formed_at IS NOT NULL
+         AND EXISTS (SELECT 1 FROM applications a WHERE a.post_id = p.post_id AND a.user_id = ? AND a.status = 'ACCEPTED')
+         AND NOT EXISTS (SELECT 1 FROM applications a WHERE a.post_id = p.post_id AND a.user_id <> ? AND a.status = 'ACCEPTED')`,
+      [req.user.user_id, req.user.user_id]
+    );
     await conn.query('DELETE FROM users WHERE user_id = ?', [req.user.user_id]);
 
     const { error } = await supabaseAdmin.auth.admin.deleteUser(req.authUser.id);

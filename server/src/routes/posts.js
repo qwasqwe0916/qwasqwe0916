@@ -332,6 +332,8 @@ router.post('/', requireUser, async (req, res) => {
     if (ruleError) return res.status(400).json({ message: ruleError });
   }
 
+  if (value.deadline && value.deadline < today()) return res.status(400).json({ message: '마감일은 오늘 이후로 선택해 주세요.' });
+
   const postId = await savePost({ userId: req.user.user_id, roomId, value, skills: skills.value });
   res.status(201).json(await loadPost(postId, req.user));
 });
@@ -349,6 +351,18 @@ router.put('/:id', requireUser, async (req, res) => {
   if (post.room_id) {
     const ruleError = applyRoomRules(value, post.room_max_team_size);
     if (ruleError) return res.status(400).json({ message: ruleError });
+  }
+  // 마감일을 지난 날짜로 바꿀 수는 없다 (원래 마감일이 이미 지났다면 그대로 두는 것은 허용)
+  if (value.deadline && value.deadline < today() && value.deadline !== post.deadline) {
+    return res.status(400).json({ message: '마감일은 오늘 이후로 선택해 주세요.' });
+  }
+  // 모집 인원을 이미 수락한 인원보다 적게 줄일 수 없다 (R20)
+  const [[{ accepted }]] = await pool.query(
+    "SELECT COUNT(*) AS accepted FROM applications WHERE post_id = ? AND status = 'ACCEPTED'",
+    [post.post_id]
+  );
+  if (value.recruitCount < Number(accepted)) {
+    return res.status(400).json({ message: `이미 ${accepted}명을 수락해서 모집 인원을 ${accepted}명보다 적게 줄일 수 없습니다.` });
   }
 
   await savePost({ postId: post.post_id, value, skills: skills.value });

@@ -39,6 +39,10 @@ app.use('/api', roomsRouter);
 
 // 처리되지 않은 오류
 app.use((err, req, res, next) => {
+  // 요청 본문이 올바른 JSON이 아닌 경우 등 요청 쪽 문제는 400으로 응답
+  if (err.type === 'entity.parse.failed' || err.status === 400) {
+    return res.status(400).json({ message: '요청 형식이 올바르지 않습니다.' });
+  }
   console.error(err);
   res.status(500).json({ message: '서버 오류가 발생했습니다.' });
 });

@@ -91,21 +91,39 @@ router.patch('/applications/:id', requireUser, async (req, res) => {
   if (app.post_owner !== req.user.user_id) return res.status(403).json({ message: '작성자만 지원을 처리할 수 있습니다.' });
   if (app.team_formed_at) return res.status(400).json({ message: '팀이 구성된 뒤에는 지원 상태를 바꿀 수 없습니다.' });
 
-  if (status === 'ACCEPTED' && app.status !== 'ACCEPTED') {
-    const [[{ accepted }]] = await pool.query(
-      "SELECT COUNT(*) AS accepted FROM applications WHERE post_id = ? AND status = 'ACCEPTED'",
-      [app.post_id]
-    );
-    if (accepted >= app.recruit_count) {
-      return res.status(400).json({ message: `모집 인원(${app.recruit_count}명)이 모두 찼습니다.` });
+  // 수락 인원 확인과 변경을 한 트랜잭션으로 묶고 게시글 행을 잠근다.
+  // 두 지원을 동시에 수락해도 모집 인원을 넘지 않게 하기 위해서다.
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+    const [[locked]] = await conn.query('SELECT team_formed_at FROM posts WHERE post_id = ? FOR UPDATE', [app.post_id]);
+    if (locked.team_formed_at) {
+      await conn.rollback();
+      return res.status(400).json({ message: '팀이 구성된 뒤에는 지원 상태를 바꿀 수 없습니다.' });
     }
-    // 방 글: 이미 이 방에서 다른 팀에 소속된 사람은 수락할 수 없다 (R33)
-    if (app.room_id && (await getTeamInRoom(app.room_id, app.applicant_id))) {
-      return res.status(400).json({ message: '이 지원자는 이미 이 방에서 다른 팀에 소속되어 있습니다.' });
+    if (status === 'ACCEPTED' && app.status !== 'ACCEPTED') {
+      const [[{ accepted }]] = await conn.query(
+        "SELECT COUNT(*) AS accepted FROM applications WHERE post_id = ? AND status = 'ACCEPTED'",
+        [app.post_id]
+      );
+      if (accepted >= app.recruit_count) {
+        await conn.rollback();
+        return res.status(400).json({ message: `모집 인원(${app.recruit_count}명)이 모두 찼습니다.` });
+      }
+      // 방 글: 이미 이 방에서 다른 팀에 소속된 사람은 수락할 수 없다 (R33)
+      if (app.room_id && (await getTeamInRoom(app.room_id, app.applicant_id, conn))) {
+        await conn.rollback();
+        return res.status(400).json({ message: '이 지원자는 이미 이 방에서 다른 팀에 소속되어 있습니다.' });
+      }
     }
+    await conn.query('UPDATE applications SET status = ? WHERE application_id = ?', [status, app.application_id]);
+    await conn.commit();
+  } catch (err) {
+    await conn.rollback();
+    throw err;
+  } finally {
+    conn.release();
   }
-
-  await pool.query('UPDATE applications SET status = ? WHERE application_id = ?', [status, app.application_id]);
   res.json({ applicationId: app.application_id, status });
 });
 
