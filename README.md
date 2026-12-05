@@ -101,7 +101,7 @@ mysql -u root -p < db/sample.sql
 * `schema.sql`: DB와 테이블 생성 (⚠️ 다시 실행하면 기존 데이터가 모두 삭제됨)
 * `seed.sql`: 카테고리, 기술 스택 목록
 * `sample.sql`: 화면 확인용 샘플 데이터 (선택, 샘플 회원으로는 로그인할 수 없음)
-* `demo.sql`: 시연용 데이터 (선택, `sample.sql` 대신 사용). 시연 계정 하나로 모든 기능을 둘러볼 수 있게 채워져 있으며, 실행 방법은 파일 첫 부분에 있음
+* `demo.sql`: 시연용 데이터 (선택, `sample.sql` 대신 사용). 파일 맨 위에 적은 이메일로 처음 로그인하면 미리 만들어 둔 회원 정보에 자동으로 연결되어, 프로필 등록 없이 바로 모든 기능(내 글의 지원자, 구성된 팀, 관리하는 방 등)을 써 볼 수 있음
 
 ### (3) 환경 변수 파일 만들기
 `server/.env.example`, `client/.env.example`을 각각 `.env`로 복사한 뒤 값을 채웁니다.
@@ -153,7 +153,7 @@ cd client && npm install && npm run dev
    | `DB_NAME` | `campus_matcher` |
    | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | `server/.env`와 같은 값 |
    | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | `client/.env`와 같은 값 (화면을 빌드할 때 사용) |
-   | `VITE_ENABLE_TEST_LOGIN` | `true` (로그인 화면에 시연·테스트 계정 로그인을 보여줌, 필요 없으면 생략) |
+   | `VITE_ENABLE_TEST_LOGIN` | (선택) `true`로 하면 로그인 화면에 비밀번호 테스트 계정 로그인을 보여줌 |
 
 4. 앱 서비스의 **Settings → Networking → Generate Domain**으로 인터넷 주소 만들기
 5. MySQL 서비스의 **Connect → Public Network**에 나오는 주소·포트로 내 PC에서 테이블과 데이터 넣기
