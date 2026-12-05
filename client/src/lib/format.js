@@ -12,3 +12,10 @@ export function formatDeadline(deadline) {
 }
 
 export const APPLICATION_STATUS_LABELS = { PENDING: '대기', ACCEPTED: '수락', REJECTED: '거절' };
+
+// 오늘 날짜 'YYYY-MM-DD' (사용자 기기 시간 기준, 날짜 입력칸의 min 값용)
+export function todayString() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}

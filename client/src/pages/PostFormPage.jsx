@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import { useOptions } from '../lib/useOptions';
+import { todayString } from '../lib/format';
 import PostSkillPicker from '../components/PostSkillPicker';
 
 const EMPTY = { categoryId: '', title: '', content: '', recruitCount: 1, deadline: '', isAnonymous: false, skills: [], contactLink: '' };
@@ -155,7 +156,8 @@ export default function PostFormPage() {
           </label>
           <label>
             마감일
-            <input type="date" value={form.deadline} onChange={update('deadline')} />
+            {/* 새 글은 지난 날짜를 고를 수 없게 한다 (서버에서도 검사) */}
+            <input type="date" value={form.deadline} min={isEdit ? undefined : todayString()} onChange={update('deadline')} />
           </label>
         </div>
         <label>
