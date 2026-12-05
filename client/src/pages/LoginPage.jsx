@@ -52,7 +52,7 @@ export default function LoginPage() {
     setMessage(`${trimmed}로 인증번호를 보냈습니다. 메일함(스팸함 포함)을 확인해 주세요.`);
   }
 
-  // 개발 모드 전용: Supabase에서 비밀번호로 만든 테스트 계정 로그인
+  // 테스트 계정 로그인: Supabase에서 비밀번호로 만든 계정 (개발 모드 또는 시연용 배포에서만 사용)
   async function testLogin(e) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -147,9 +147,10 @@ export default function LoginPage() {
       {message && <p className="notice">{message}</p>}
       {error && <p className="error">{error}</p>}
 
-      {import.meta.env.DEV && (
+      {/* 테스트 계정 로그인: 개발 모드이거나, 배포 시 VITE_ENABLE_TEST_LOGIN=true로 켠 경우(시연용)에만 보인다 */}
+      {(import.meta.env.DEV || import.meta.env.VITE_ENABLE_TEST_LOGIN === 'true') && (
         <details className="dev-login">
-          <summary>개발용: 테스트 계정으로 로그인</summary>
+          <summary>시연·테스트 계정으로 로그인</summary>
           <form onSubmit={testLogin} className="form">
             <input name="email" type="email" placeholder="테스트 계정 이메일" required />
             <input name="password" type="password" placeholder="비밀번호" required />

@@ -1,4 +1,6 @@
 import 'dotenv/config';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { pool } from './db.js';
@@ -36,6 +38,15 @@ app.use('/api', commentsRouter);
 app.use('/api', applicationsRouter);
 app.use('/api', teamsRouter);
 app.use('/api', roomsRouter);
+
+// 배포용: 빌드된 화면(client/dist)이 있으면 같은 서버에서 함께 제공한다
+// (화면과 API가 같은 주소를 쓰므로 CORS 설정이 필요 없다)
+const clientDist = fileURLToPath(new URL('../../client/dist', import.meta.url));
+if (existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  // /posts/3 같은 화면 주소로 바로 들어와도 index.html을 보내 React가 화면을 그리게 한다
+  app.get(/^(?!\/api\/).*/, (req, res) => res.sendFile(`${clientDist}/index.html`));
+}
 
 // 처리되지 않은 오류
 app.use((err, req, res, next) => {

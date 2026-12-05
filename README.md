@@ -101,6 +101,7 @@ mysql -u root -p < db/sample.sql
 * `schema.sql`: DB와 테이블 생성 (⚠️ 다시 실행하면 기존 데이터가 모두 삭제됨)
 * `seed.sql`: 카테고리, 기술 스택 목록
 * `sample.sql`: 화면 확인용 샘플 데이터 (선택, 샘플 회원으로는 로그인할 수 없음)
+* `demo.sql`: 시연용 데이터 (선택, `sample.sql` 대신 사용). 시연 계정 하나로 모든 기능을 둘러볼 수 있게 채워져 있으며, 실행 방법은 파일 첫 부분에 있음
 
 ### (3) 환경 변수 파일 만들기
 `server/.env.example`, `client/.env.example`을 각각 `.env`로 복사한 뒤 값을 채웁니다.
@@ -139,6 +140,31 @@ cd client && npm install && npm run dev
 * Supabase **Authentication → Users → Add user → Create new user**에서 `@seoultech.ac.kr` 이메일과 비밀번호로 만들고, **Auto Confirm User**를 체크합니다.
 * 테스트 계정으로 회원 탈퇴를 하면 Supabase 계정도 삭제되므로 다시 만들어야 합니다.
 
+### (7) 인터넷에 배포하기 (Railway)
+서버가 빌드된 화면(`client/dist`)도 함께 제공하므로, **서버 1개 + MySQL 1개**만 올리면 됩니다.
+
+1. [Railway](https://railway.com)에 GitHub 계정으로 가입 → **New Project → Deploy from GitHub repo**에서 이 저장소 선택
+2. 같은 프로젝트에서 **+ New → Database → MySQL** 추가
+3. 앱 서비스의 **Variables**에 아래 값 입력 (`${{MySQL.…}}`는 Railway가 MySQL 접속 정보로 바꿔 줌)
+
+   | 변수 | 값 |
+   |---|---|
+   | `DB_HOST` / `DB_PORT` / `DB_USER` / `DB_PASSWORD` | `${{MySQL.MYSQLHOST}}` / `${{MySQL.MYSQLPORT}}` / `${{MySQL.MYSQLUSER}}` / `${{MySQL.MYSQLPASSWORD}}` |
+   | `DB_NAME` | `campus_matcher` |
+   | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | `server/.env`와 같은 값 |
+   | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | `client/.env`와 같은 값 (화면을 빌드할 때 사용) |
+   | `VITE_ENABLE_TEST_LOGIN` | `true` (로그인 화면에 시연·테스트 계정 로그인을 보여줌, 필요 없으면 생략) |
+
+4. 앱 서비스의 **Settings → Networking → Generate Domain**으로 인터넷 주소 만들기
+5. MySQL 서비스의 **Connect → Public Network**에 나오는 주소·포트로 내 PC에서 테이블과 데이터 넣기
+   ```bash
+   mysql -h <주소> -P <포트> -u root -p < db/schema.sql
+   ```
+   이어서 `db/seed.sql`, `db/demo.sql`(또는 `sample.sql`)도 같은 방법으로 실행합니다.
+
+* 루트의 `package.json`이 빌드(`npm run build`: 서버·화면 설치 + 화면 빌드)와 실행(`npm start`) 명령을 알려 줍니다.
+* 변수를 바꾼 뒤에는 **Redeploy**해야 반영됩니다. (`VITE_`로 시작하는 값은 화면을 다시 빌드해야 바뀜)
+
 ---
 
 ## 5. 폴더 구조
@@ -154,7 +180,7 @@ cd client && npm install && npm run dev
 │   └── src/
 │       ├── routes/         API (/api/me, posts, comments, applications, teams, rooms ...)
 │       └── middleware/     로그인 토큰 검증
-├── db/                     schema.sql, seed.sql, sample.sql, queries.sql, benchmark/
+├── db/                     schema.sql, seed.sql, sample.sql, demo.sql, queries.sql, benchmark/
 ├── docs/                   요구사항, ERD, 정규화 문서
 ├── log/                    날짜별 작업 기록
 └── SCHEDULE.md             일정 계획과 실제 진행 기록

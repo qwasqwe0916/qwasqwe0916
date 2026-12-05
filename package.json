@@ -1,0 +1,12 @@
+{
+  "name": "campus-teammate-matcher",
+  "private": true,
+  "description": "배포용 루트 스크립트: 화면을 빌드하고, 서버가 API와 화면을 함께 제공한다",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "npm ci --prefix server && npm ci --include=dev --prefix client && npm run build --prefix client",
+    "start": "npm start --prefix server"
+  }
+}
