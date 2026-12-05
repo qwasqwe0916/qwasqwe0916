@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { pool } from './db.js';
+import { initDbIfEmpty } from './initDb.js';
 import { authenticate } from './middleware/auth.js';
 import meRouter from './routes/me.js';
 import categoriesRouter from './routes/categories.js';
@@ -59,4 +60,9 @@ app.use((err, req, res, next) => {
 });
 
 const port = process.env.PORT || 3000;
+try {
+  await initDbIfEmpty();
+} catch (err) {
+  console.error('DB 초기화 실패:', err.message);
+}
 app.listen(port, () => console.log(`Server running on http://localhost:${port}`));
