@@ -16,20 +16,7 @@ export async function authenticate(req, res, next) {
   }
 
   req.authUser = { id: data.user.id, email: data.user.email };
-  let [rows] = await pool.query('SELECT * FROM users WHERE auth_uid = ?', [data.user.id]);
-
-  // 미리 만들어 둔 회원(시연용 등)에 처음 로그인하면 연결한다.
-  // auth_uid가 'pending'으로 시작하는 회원 중 이메일이 같은 회원만 대상이다.
-  // (이메일은 Supabase 인증번호로 본인 확인이 끝난 값이므로 믿을 수 있다)
-  if (!rows[0] && data.user.email) {
-    const [linked] = await pool.query(
-      "UPDATE users SET auth_uid = ? WHERE email = ? AND auth_uid LIKE 'pending%'",
-      [data.user.id, data.user.email.toLowerCase()]
-    );
-    if (linked.affectedRows > 0) {
-      [rows] = await pool.query('SELECT * FROM users WHERE auth_uid = ?', [data.user.id]);
-    }
-  }
+  const [rows] = await pool.query('SELECT * FROM users WHERE auth_uid = ?', [data.user.id]);
   req.user = rows[0] ?? null;
   next();
 }
