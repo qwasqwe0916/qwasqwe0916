@@ -54,10 +54,10 @@
 | 4 | 모집중인 글에서 지원 메시지를 쓰고 **지원하기** | 글 상세 |
 | 5 | 지원한 글이 **대기** 상태로 보이는지 확인 → **지원 취소** | **마이페이지 → 내 지원 현황** |
 | 6 | 마감일이 지난 글, 팀 구성이 끝난 글에는 지원할 수 없는지 확인 | 글 상세 |
-| 7 | **글쓰기**: 카테고리, 모집 인원, 마감일, 필수/선택 기술, 익명 여부 → 등록 후 수정·**모집완료로 변경**·삭제 | 위쪽 메뉴 **글쓰기** |
-| 8 | **방 → 코드로 참여**에 `DBTP26` 입력 → 방 게시판의 모집중인 글에 지원 | 위쪽 메뉴 **방** |
-| 9 | `WEBP26`으로 두 번째 방 참여 → 방 목록에 두 방이 보이는지 확인 → **방 나가기** | 방 |
-| 10 | **방 만들기**(팀 인원 범위, 팀 구성 마감일) → 참여 코드 확인·**참여 코드 재발급**, **편성 현황** 보기 | 방 |
+| 7 | **글쓰기**: 카테고리, 모집 인원, 마감일, 필수/선택 기술, 익명 여부 → 등록 후 수정·**모집완료로 변경**·삭제 | 게시판 오른쪽 위 **글쓰기** |
+| 8 | **코드로 참여**에 `DBTP26` 입력 → 방 게시판의 모집중인 글에 지원 | 위쪽 메뉴 **내 방** |
+| 9 | `WEBP26`으로 두 번째 방 참여 → 방 목록에 두 방이 보이는지 확인 → **방 나가기** | 내 방 |
+| 10 | **방 만들기**(팀 인원 범위, 팀 구성 마감일) → 참여 코드 확인·**참여 코드 재발급**, **편성 현황** 보기 | 내 방 |
 | 11 | 이름·학과·GitHub·기술 스택 **프로필 수정** | **마이페이지** |
 
 ### (4) 수락 · 팀 구성 · 팀 페이지까지 보려면
@@ -68,6 +68,19 @@
 3. **계정 A**의 글 상세에서 지원자 목록 → 지원자 프로필 보기 → **수락** → **팀 구성하기**를 누릅니다.
 4. A와 B 모두 글에서 **팀 페이지**로 들어가 팀원 연락처, 연락 링크, **팀 게시판**을 확인합니다. 익명 글이었다면 이때 작성자 이름이 공개됩니다.
 5. 방 글이었다면 A가 방의 **편성 현황**에서 팀별 팀원, 인원 부족 팀, 미편성 참여자를 보고 **CSV 내려받기**를 해 봅니다.
+
+### (5) 화면 미리보기
+아래 화면은 시연 데이터(가상 학생)로 찍었습니다.
+
+| 모집 게시판 | 글 상세 · 지원 · 댓글 |
+|---|---|
+| ![모집 게시판](docs/screenshots/01-board.png) | ![글 상세](docs/screenshots/04-post-detail.png) |
+| **가입 (프로필 등록)** | **마이페이지 · 내 지원 현황** |
+| ![프로필 등록](docs/screenshots/03-profile-setup.png) | ![마이페이지](docs/screenshots/05-mypage.png) |
+| **방 게시판 (참여 코드로 입장)** | **팀 페이지 (팀원 연락처 · 연락 링크)** |
+| ![방 게시판](docs/screenshots/07-room-board.png) | ![팀 페이지](docs/screenshots/08-team-page.png) |
+| **방 관리자의 편성 현황 (CSV 내려받기)** | |
+| ![편성 현황](docs/screenshots/09-room-status.png) | |
 
 ---
 
@@ -243,9 +256,10 @@ cd client && npm install && npm run dev
 │       ├── routes/         API (/api/me, posts, comments, applications, teams, rooms ...)
 │       └── middleware/     로그인 토큰 검증
 ├── db/                     schema.sql, seed.sql, sample.sql, demo.sql, queries.sql, benchmark/
-├── docs/                   요구사항, ERD, 정규화 문서
+├── docs/                   요구사항, ERD, 정규화 문서, screenshots/ (README 화면)
 ├── log/                    날짜별 작업 기록
-└── SCHEDULE.md             일정 계획과 실제 진행 기록
+├── SCHEDULE.md             일정 계획과 실제 진행 기록
+└── LICENSE                 MIT 라이선스
 ```
 
 ---
@@ -266,3 +280,29 @@ cd client && npm install && npm run dev
 * **인증 메일:** 학교 메일에서 스팸함으로 갈 수 있으니 스팸함도 확인합니다.
 * **키 관리:** `service_role` 키와 MySQL 접속 정보는 서버의 `.env`에만 두고, 화면에는 `anon` 키만 사용합니다.
 * **한글:** DB와 SQL 파일은 `utf8mb4`를 사용합니다. 한글이 깨지면 SQL 파일 맨 위의 `SET NAMES utf8mb4;`가 실행되었는지 확인합니다.
+
+---
+
+## 8. 사용한 오픈소스와 참고 자료
+이 프로젝트의 코드는 아래 오픈소스 라이브러리와 서비스를 사용해 작성했습니다. 라이브러리 코드는 `npm install`로 설치되며 저장소에 포함하지 않습니다.
+
+| 구분 | 이름 | 용도 | 라이선스 |
+|---|---|---|---|
+| 화면 | [React](https://react.dev), React DOM | 화면 구성 | MIT |
+| 화면 | [React Router](https://reactrouter.com) | 페이지 이동 | MIT |
+| 화면 | [Vite](https://vite.dev) | 개발 서버·빌드 | MIT |
+| 서버 | [Express](https://expressjs.com) | API 서버 | MIT |
+| 서버 | [mysql2](https://github.com/sidorares/node-mysql2) | MySQL 접속 | MIT |
+| 서버 | [cors](https://github.com/expressjs/cors), [dotenv](https://github.com/motdotla/dotenv) | CORS 처리, 환경 변수 읽기 | MIT, BSD-2-Clause |
+| 공통 | [supabase-js](https://github.com/supabase/supabase-js) | 이메일 인증번호 로그인, 로그인 토큰 확인 | MIT |
+| 서비스 | [Supabase Auth](https://supabase.com/docs/guides/auth) | 로그인(이메일 OTP) | - |
+| 서비스 | [MySQL 8](https://dev.mysql.com/doc/) | 데이터베이스 | GPL-2.0 |
+| 서비스 | [Railway](https://railway.com) | 인터넷 배포 | - |
+
+* 참고 문서: 각 라이브러리의 공식 문서 (위 링크)
+
+---
+
+## 9. 라이선스
+이 프로젝트는 [MIT License](LICENSE)로 공개합니다.
+
