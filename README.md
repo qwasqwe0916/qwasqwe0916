@@ -8,7 +8,7 @@
 
 ## 0. 바로 사용해 보기 (시연 안내)
 
-### 🔗 사이트 주소: https://qwasqwe0916-production.up.railway.app
+### 🔗 사이트 주소: https://campus-teammate-matcher.up.railway.app
 
 설치 없이 위 주소로 접속하면 됩니다. PC와 휴대폰 브라우저에서 모두 쓸 수 있습니다.
 
