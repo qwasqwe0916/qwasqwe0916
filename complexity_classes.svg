@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif">
+  <rect width="1000" height="600" fill="#ffffff"/>
+
+  <!-- ===== 왼쪽: P ≠ NP ===== -->
+  <text x="250" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">P ≠ NP 인 경우</text>
+  <text x="250" y="64" text-anchor="middle" font-size="14" fill="#6b7280">(대부분이 믿는 경우)</text>
+
+  <!-- NP-hard: 위쪽으로 열린 큰 영역 -->
+  <path d="M 30 353 L 30 300 Q 30 92 250 92 Q 470 92 470 300 L 470 353 Z"
+        fill="#fde2e1" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="250" y="128" text-anchor="middle" font-size="20" font-weight="700" fill="#c0392b">NP-hard</text>
+  <text x="250" y="150" text-anchor="middle" font-size="13" fill="#7f1d1d">NP의 모든 문제가 환원되는 문제</text>
+  <text x="250" y="168" text-anchor="middle" font-size="13" fill="#7f1d1d">(예: 정지 문제, 최적화형 TSP, TQBF)</text>
+
+  <!-- NP: 아래쪽 원 (NP-hard와 일부만 겹침) -->
+  <clipPath id="npClipL"><ellipse cx="250" cy="420" rx="200" ry="125"/></clipPath>
+  <ellipse cx="250" cy="420" rx="200" ry="125" fill="#e0f2f1" stroke="#0f766e" stroke-width="2.5"/>
+  <!-- NP ∩ NP-hard = NP-완전 -->
+  <rect x="30" y="295" width="440" height="58" fill="#f6c58f" clip-path="url(#npClipL)"/>
+  <line x1="30" y1="353" x2="470" y2="353" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4" clip-path="url(#npClipL)"/>
+  <text x="250" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">NP-완전</text>
+  <text x="250" y="342" text-anchor="middle" font-size="12" fill="#92400e">= NP ∩ NP-hard (SAT, 부분집합 합, 해밀턴 사이클 …)</text>
+
+  <!-- NP 라벨 -->
+  <text x="390" y="420" text-anchor="middle" font-size="20" font-weight="700" fill="#0f766e">NP</text>
+  <text x="390" y="440" text-anchor="middle" font-size="12" fill="#115e59">해를 다항시간에</text>
+  <text x="390" y="456" text-anchor="middle" font-size="12" fill="#115e59">검증 가능</text>
+
+  <!-- P -->
+  <ellipse cx="215" cy="440" rx="95" ry="58" fill="#cfe8fc" stroke="#1d4ed8" stroke-width="2.5"/>
+  <text x="215" y="436" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">P</text>
+  <text x="215" y="456" text-anchor="middle" font-size="12" fill="#1e3a8a">다항시간에 풀 수 있음</text>
+  <text x="215" y="472" text-anchor="middle" font-size="12" fill="#1e3a8a">(정렬, 최단 경로 …)</text>
+
+  <!-- ===== 오른쪽: P = NP ===== -->
+  <text x="750" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">P = NP 인 경우</text>
+  <text x="750" y="64" text-anchor="middle" font-size="14" fill="#6b7280">(만약 증명된다면)</text>
+
+  <path d="M 530 300 Q 530 92 750 92 Q 970 92 970 300 L 970 510 L 530 510 Z"
+        fill="#fde2e1" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="750" y="128" text-anchor="middle" font-size="20" font-weight="700" fill="#c0392b">NP-hard</text>
+
+  <ellipse cx="750" cy="390" rx="200" ry="105" fill="#f6c58f" stroke="#b45309" stroke-width="2.5"/>
+  <text x="750" y="382" text-anchor="middle" font-size="22" font-weight="700" fill="#92400e">P = NP = NP-완전</text>
+  <text x="750" y="408" text-anchor="middle" font-size="13" fill="#92400e">검증이 빠르면 푸는 것도 빠르다</text>
+  <text x="750" y="426" text-anchor="middle" font-size="12" fill="#a16207">(답이 항상 Yes/No인 자명한 문제 제외)</text>
+
+  <!-- 범례 -->
+  <text x="500" y="585" text-anchor="middle" font-size="13" fill="#374151">난이도:  P  ≤  NP-완전  ≤  NP-hard      ·      NP-완전 = NP 와 NP-hard 가 겹치는 부분</text>
+</svg>
